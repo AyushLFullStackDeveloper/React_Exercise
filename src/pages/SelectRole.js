@@ -113,8 +113,8 @@ function SelectRole() {
             {/* HEADER */}
             <div style={styles.header}>
                 <div style={styles.logoBox}>
-                    <img src={logoBlack} alt="logo" className="logo-light" style={{ width: "24px" }} />
-                    <img src={logoWhite} alt="logo" className="logo-dark" style={{ width: "24px" }} />
+                    <img src={logoBlack} alt="logo" className="logo-light" style={{ width: "1.5rem" }} />
+                    <img src={logoWhite} alt="logo" className="logo-dark" style={{ width: "1.5rem" }} />
                     <span style={styles.logoText}>SchoolCoreOS</span>
                 </div>
                 <div style={styles.profile}>{initials}</div>
@@ -194,67 +194,165 @@ function SelectRole() {
 }
 
 const styles = {
+
     container: {
         minHeight: "100vh",
         background: "var(--bg-color)",
         fontFamily: "'Inter', Arial, sans-serif",
     },
+
     header: {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        padding: "20px 30px",
+        padding: "1.25rem 1.875rem",
     },
-    logoBox: { display: "flex", alignItems: "center", gap: "10px", fontWeight: "700" },
-    logoText: { fontSize: "16px", color: "var(--text-primary)" },
+
+    logoBox: { 
+        display: "flex",
+        alignItems: "center", 
+        gap: "0.625rem", 
+        fontWeight: "700" 
+    },
+
+    logoText: { 
+        fontSize: "1rem", 
+        color: "var(--text-primary)" 
+    },
+
     profile: {
-        width: "36px", height: "36px", borderRadius: "50%", background: "var(--profile-bg)",
-        display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "600",
-        color: "var(--text-primary)", boxShadow: "var(--shadow-sm)"
+        width: "2.25rem", 
+        height: "2.25rem", 
+        borderRadius: "50%", 
+        background: "var(--profile-bg)",
+        display: "flex", 
+        alignItems: "center", 
+        justifyContent: "center", 
+        fontWeight: "600",
+        color: "var(--text-primary)", 
+        boxShadow: "var(--shadow-sm)"
     },
+
     content: {
-        maxWidth: "520px", margin: "40px auto", textAlign: "center"
+        maxWidth: "min(100%, 32.5rem)", 
+        margin: "2.5rem auto", 
+        textAlign: "center", 
+        padding: "0 1.25rem"
     },
+
     changeInstituteBtn: {
-        display: "inline-flex", alignItems: "center", gap: "8px",
-        background: "var(--bg-card)", color: "var(--text-primary)", border: "1px solid var(--border-color)",
-        padding: "10px 16px", borderRadius: "20px", fontSize: "14px", fontWeight: "500",
-        cursor: "pointer", marginBottom: "30px",
+        display: "inline-flex", 
+        alignItems: "center", 
+        gap: "0.5rem",
+        background: "var(--bg-card)", 
+        color: "var(--text-primary)", 
+        border: "1px solid var(--border-color)",
+        padding: "0.625rem 1rem", 
+        borderRadius: "1.25rem", 
+        fontSize: "0.875rem", 
+        fontWeight: "500",
+        cursor: "pointer", 
+        marginBottom: "1.875rem",
     },
-    title: { fontSize: "28px", fontWeight: "700", marginBottom: "10px", color: "var(--text-primary)" },
-    subtitle: { color: "var(--text-secondary)", marginBottom: "30px", fontSize: "15px" },
-    list: { display: "flex", flexDirection: "column", gap: "14px", marginBottom: "50px" },
+
+    title: { 
+        fontSize: "clamp(1.5rem, 5vw, 1.75rem)", 
+        fontWeight: "700", 
+        marginBottom: "0.625rem", 
+        color: "var(--text-primary)" 
+    },
+
+    subtitle: { 
+        color: "var(--text-secondary)", 
+        marginBottom: "1.875rem", 
+        fontSize: "0.9375rem" 
+    },
+
+    list: { 
+        display: "flex", 
+        flexDirection: "column", 
+        gap: "0.875rem", 
+        marginBottom: "3.125rem" 
+    },
+
     card: {
-        width: "100%", boxSizing: "border-box", background: "var(--bg-card)", padding: "16px 20px",
-        borderRadius: "12px", display: "flex", justifyContent: "space-between", alignItems: "center",
-        border: "1px solid var(--border-color)", transition: "all 0.2s ease", cursor: "pointer",
+        width: "100%", 
+        boxSizing: "border-box", 
+        background: "var(--bg-card)", 
+        padding: "1rem 1.25rem",
+        borderRadius: "0.75rem", 
+        display: "flex", 
+        justifyContent: "space-between", 
+        alignItems: "center",
+        border: "1px solid var(--border-color)", 
+        transition: "all 0.2s ease", 
+        cursor: "pointer",
         boxShadow: "var(--shadow-sm)",
     },
+
     roleCardHover: {
         borderColor: "#3b82f6",
         boxShadow: "0 8px 24px -4px rgba(59, 130, 246, 0.2)",
         transform: "translateY(-2px)",
     },
+
     selectedInstCard: {
         background: "var(--stat-bg-1)",
         borderColor: "var(--stat-desc-1)",
-        padding: "20px"
+        padding: "1.25rem"
     },
-    left: { display: "flex", alignItems: "center", gap: "16px" },
+
+    left: { 
+        display: "flex", 
+        alignItems: "center", 
+        gap: "1rem" 
+    },
+
     logoCircle: {
-        width: "48px", height: "48px", borderRadius: "12px", background: "var(--icon-bg)",
-        border: "1px solid var(--border-color)", display: "flex", alignItems: "center", justifyContent: "center",
+        width: "3rem", 
+        height: "3rem", 
+        borderRadius: "0.75rem", 
+        background: "var(--icon-bg)",
+        border: "1px solid var(--border-color)", 
+        display: "flex", 
+        alignItems: "center", 
+        justifyContent: "center",
     },
-    instName: { margin: "0 0 4px 0", fontSize: "16px", fontWeight: "600", color: "var(--text-primary)" },
-    location: { margin: 0, fontSize: "13px", color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: "4px" },
-    roleName: { margin: "0 0 4px 0", fontSize: "16px", fontWeight: "600", color: "var(--text-primary)" },
-    roleDesc: { margin: 0, fontSize: "13px", color: "var(--text-secondary)" },
-    right: { display: "flex", alignItems: "center", gap: "12px" },
+
+    instName: { 
+        margin: "0 0 0.25rem 0", 
+        fontSize: "1rem", 
+        fontWeight: "600", 
+        color: "var(--text-primary)" 
+    },
+
+    location: { 
+        margin: 0, 
+        fontSize: "0.8125rem", 
+        color: "var(--text-secondary)", 
+        display: "flex", 
+        alignItems: "center", 
+        gap: "0.25rem" 
+    },
+
+    roleName: { 
+        margin: "0 0 0.25rem 0", 
+        fontSize: "1rem", 
+        fontWeight: "600", 
+        color: "var(--text-primary)" 
+    },
+    roleDesc: { 
+        margin: 0, 
+        fontSize: "0.8125rem", 
+        color: "var(--text-secondary)" 
+    },
+    
+    right: { display: "flex", alignItems: "center", gap: "0.75rem" },
     arrow: {
-        background: "var(--icon-bg)", padding: "6px 8px", borderRadius: "8px",
+        background: "var(--icon-bg)", padding: "0.375rem 0.5rem", borderRadius: "0.5rem",
         display: "flex", alignItems: "center", justifyContent: "center",
     },
-    footer: { fontSize: "13px", color: "var(--text-secondary)" },
+    footer: { fontSize: "0.8125rem", color: "var(--text-secondary)" },
     link: { color: "#3b82f6", textDecoration: "none" },
 };
 

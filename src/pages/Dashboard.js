@@ -20,6 +20,14 @@ const LogoutIcon = () => (
     </svg>
 );
 
+const MenuIcon = () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+);
+
 const rolePanels = {
     Admin: {
         title: "Admin Panel",
@@ -117,14 +125,19 @@ function Dashboard() {
         <div style={styles.container}>
             {/* HEADER */}
             <div style={styles.header}>
-                <div style={styles.logoBox}>
-                    <img src={logoBlack} alt="logo" className="logo-light" style={{ width: "24px" }} />
-                    <img src={logoWhite} alt="logo" className="logo-dark" style={{ width: "24px" }} />
-                    <span style={styles.logoText}>SchoolCoreOS</span>
+                <div style={{display: "flex", alignItems: "center"}}>
+                    <button className="mobile-menu-btn" style={styles.menuBtn}>
+                        <MenuIcon />
+                    </button>
+                    <div style={styles.logoBox}>
+                        <img src={logoBlack} alt="logo" className="logo-light" style={{ width: "24px" }} />
+                        <img src={logoWhite} alt="logo" className="logo-dark" style={{ width: "24px" }} />
+                        <span className="hide-on-mobile" style={styles.logoText}>SchoolCoreOS</span>
+                    </div>
                 </div>
                 <div style={styles.headerRight}>
                     {selectedInstitute && (
-                        <span style={styles.instituteLabel}>{selectedInstitute.name}</span>
+                        <span className="institute-truncate" style={styles.instituteLabel}>{selectedInstitute.name}</span>
                     )}
                     <div style={{display: "flex", alignItems: "center", gap: "10px"}}>
                         <div style={styles.profile} title="Profile">
@@ -132,7 +145,7 @@ function Dashboard() {
                         </div>
                         <button style={styles.headerLogoutBtn} onClick={logout}>
                             <LogoutIcon />
-                            Logout
+                            <span className="hide-on-mobile">Logout</span>
                         </button>
                     </div>
                 </div>
@@ -174,10 +187,24 @@ const styles = {
         background: "var(--header-bg)",
         borderBottom: "1px solid var(--border-color)",
     },
+    menuBtn: {
+        background: "transparent",
+        border: "none",
+        color: "var(--text-primary)",
+        cursor: "pointer",
+        padding: "4px",
+        marginRight: "8px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+    },
     logoBox: { display: "flex", alignItems: "center", gap: "8px", fontWeight: "700" },
     logoText: { fontSize: "16px", color: "var(--text-primary)" },
     headerRight: { display: "flex", alignItems: "center", gap: "20px" },
-    instituteLabel: { fontSize: "14px", color: "var(--text-secondary)", fontWeight: "500" },
+    instituteLabel: { 
+        fontSize: "14px", color: "var(--text-secondary)", fontWeight: "500",
+        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "300px"
+    },
     profile: {
         width: "36px", height: "36px", borderRadius: "50%",
         display: "flex", alignItems: "center", justifyContent: "center",

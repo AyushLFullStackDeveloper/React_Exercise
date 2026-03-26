@@ -61,7 +61,7 @@ function Login() {
                 </div>
 
                 {/* TITLE */}
-                <h1 style={styles.title}>SchoolCoreOS Login</h1>
+                <h1 style={styles.title}>SchoolCoreOS</h1>
 
                 {/* INPUTS */}
                 <div style={styles.inputGroup}>
